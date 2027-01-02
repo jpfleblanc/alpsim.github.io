@@ -233,12 +233,91 @@ languages:
             type: language-switch
             label: true
 
+  fr:
+    label: Français
+    languageName: Français
+    contentDir: content/fr
+    locale: fr
+    weight: 4
+    # Only the OpenDF pages are in French. Menu entries with url lead to the English pages.
+    menu:
+      main:
+        - identifier: start
+          name: Premiers pas
+          url: /start/install/
+          weight: 2
+        - identifier: tutorials
+          name: Tutoriels
+          pageRef: /tutorials
+          weight: 3
+        - identifier: documentation
+          name: Documentation
+          pageRef: /documentation
+          weight: 4
+        - identifier: govern
+          name: Gouvernance
+          url: /govern/
+          weight: 6
+        - identifier: events
+          name: Actualités et événements
+          url: /events/
+          weight: 7
+        - identifier: opportunities
+          name: Offres d'emploi
+          url: /opportunities/
+          weight: 8
+        - identifier: faqs
+          name: FAQ
+          url: /faqs/
+          weight: 9
+        - name: Rechercher
+          weight: 10
+          params:
+            type: search
+        - name: GitHub
+          weight: 11
+          url: "https://github.com/ALPSim"
+          params:
+            icon: github
+        - name: Discord
+          weight: 12
+          url: "https://discord.gg/JRNWnnva9g"
+          params:
+            icon: discord
+        - name: YouTube
+          weight: 13
+          url: "https://youtube.com/@ALPS-Collaboration"
+          params:
+            icon: youtube
+        - name: Changer de thème
+          weight: 14
+          params:
+            type: theme-toggle
+            icon: sun
+        - identifier: language
+          name: 🌐 Langue
+          weight: 20
+          params:
+            type: language-switch
+            label: true
+
 module:
   hugoVersion:
     extended: true
     min: "0.112.0"
   imports:
     - path: github.com/imfing/hextra
+      # The theme's interface texts only for the languages of this site. With all of them,
+      # more than 12 files, Hugo may let the theme's texts replace those in our i18n/.
+      mounts:
+        - { source: layouts, target: layouts }
+        - { source: assets, target: assets }
+        - { source: static, target: static }
+        - { source: data, target: data }
+        - { source: i18n/en.yaml, target: i18n/en.yaml }
+        - { source: i18n/fr.yaml, target: i18n/fr.yaml }
+        - { source: i18n/ja.yaml, target: i18n/ja.yaml }
+        - { source: i18n/zh-cn.yaml, target: i18n/zh-cn.yaml }
 
 markup:
   goldmark:
